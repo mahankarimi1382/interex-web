@@ -40,6 +40,7 @@ class GlobalVariablesServiceProvider extends ServiceProvider
 
         view()->composer([
             'admin.partials.topnav',
+            "Template::partials.header",
             "Template::partials.footer",
             "Template::partials.auth_header",
             "Template::partials.auth_sidebar",
