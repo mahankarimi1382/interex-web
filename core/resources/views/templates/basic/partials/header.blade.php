@@ -1,5 +1,4 @@
 @php
-    $languages = $languages ?? collect();
     $selectedLang = $languages->where('code', config('app.locale') ?? 'en')->first();
 @endphp
 
@@ -56,7 +55,7 @@
                                     </button>
                                     <ul class="dropdown-menu">
                                         @foreach ($languages as $language)
-                                            <li>
+                                            <li class="lang-box-item" data-code="{{ $language->code }}">
                                                 <a href="{{ route('lang', $language->code) }}" class="lang-box-link">
                                                     <div class="thumb">
                                                         <img src="{{ $language->image_src }}" alt="">
@@ -113,7 +112,7 @@
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end">
                             @foreach ($languages as $language)
-                                <li>
+                                <li class="lang-box-item" data-code="{{ $language->code }}">
                                     <a href="{{ route('lang', $language->code) }}" class="lang-box-link">
                                         <div class="thumb">
                                             <img src="{{ $language->image_src }}" alt="">
